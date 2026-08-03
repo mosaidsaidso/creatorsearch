@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mojo Design System · Starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700;800;900&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  /* ════════════════════════════════════════════════════════════════════
+     MOJO DESIGN SYSTEM — starter
+     Copy this file to begin a new tool. Three layers, stolen differently:
+       1. BRAND LAYER      → tokens + fonts + base. Take verbatim, every tool.
+       2. COMPONENT LAYER  → cards / modal / bars / pills / chips / buttons.
+                             Take the CSS + its render fn + the data fields it reads.
+       3. PRODUCT LAYER    → your screens. Build fresh; reuse the *patterns*, not code.
+     To start a tool: keep everything down to "STYLE GUIDE" , delete the
+     style-guide <section> + its render calls, then build your product on top.
+     ════════════════════════════════════════════════════════════════════ */
+
+  /* ═══════════════ 1 · BRAND LAYER — tokens (take verbatim) ═══════════════ */
+  :root{
+    /* surfaces */
+    --paper:#000; --panel:#1a1a1a; --panel-2:#242424; --panel-3:#2e2e2e; --line:#262626;
+    /* text */
+    --ink:#fff; --muted:#8a8a8a; --faint:#5a5a5a;
+    /* accents — yellow is primary; positive deltas are YELLOW, not green */
+    --mojo-yellow:#ffe500; --sky:#a9d4f5; --cream:#efe6b3; --blue:#2563eb; --red:#f87171;
+    /* yellow at low alpha — tracks, highlighted rows, soft pills */
+    --olive:rgba(255,229,0,.13); --olive-strong:rgba(255,229,0,.16);
+    /* type */
+    --li-font:"Source Sans 3", system-ui, sans-serif;   /* editorial / long-form copy */
+    /* shape scale */
+    --r-card:24px; --r-lg:30px; --r-pill:999px;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+
+  /* Type roles:
+     .display  = Anton, big headlines + big numbers (uppercase looks best)
+     body      = Inter (this <body>)
+     .serif    = Georgia, editorial/news headlines
+     .li       = Source Sans 3, LinkedIn-branded / long-form copy            */
+  .display{ font-family:Anton, sans-serif; font-weight:400; letter-spacing:.005em; }
+  .serif{ font-family:Georgia,"Times New Roman",serif; font-weight:700; }
+  .li{ font-family:var(--li-font); }
+  .muted{ color:var(--muted); } .faint{ color:var(--faint); }
+  .kicker{ font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+  /* ═══════════════ 1 · BRAND LAYER — shell / header ═══════════════ */
+  header{ position:sticky; top:0; z-index:40; background:rgba(0,0,0,.86); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  .bar{ max-width:1240px; margin:0 auto; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand{ display:inline-flex; align-items:center; gap:12px; cursor:pointer; }
+  .logo-mark{ width:40px; height:40px; border-radius:11px; background:var(--mojo-yellow); color:#000; display:grid; place-items:center; font-family:Anton,sans-serif; font-size:22px; }
+  .brand-text .b1{ font-weight:900; font-size:15px; letter-spacing:.01em; }
+  .brand-text .b2{ font-size:11px; color:var(--muted); margin-top:1px; }
+  .brand-text .b2 b{ color:var(--mojo-yellow); font-weight:800; }
+  .app-tabs{ display:flex; align-items:center; gap:10px; }
+  .app-tab{ border:1px solid transparent; border-radius:var(--r-pill); min-height:38px; padding:9px 18px; background:transparent; color:var(--ink); font:inherit; font-size:15px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .app-tab:hover{ color:var(--mojo-yellow); }
+  .app-tab.active{ border-color:var(--mojo-yellow); background:var(--mojo-yellow); color:#000; }
+  .header-actions{ display:flex; align-items:center; gap:14px; }
+  .admin-pill{ border:0; background:none; padding:0; color:var(--ink); font-weight:800; font-size:15px; white-space:nowrap; cursor:pointer; }
+
+  main{ max-width:1240px; margin:0 auto; padding:26px 22px 90px; }
+  .page-title{ color:var(--mojo-yellow); font-size:clamp(38px,6vw,64px); line-height:.9; text-transform:uppercase; margin:8px 0 0; }
+  .page-sub{ color:var(--muted); font-size:15px; line-height:1.5; margin:12px 0 0; max-width:64ch; }
+
+  /* ═══════════════ 2 · COMPONENT — buttons ═══════════════ */
+  .btn{ border:0; border-radius:var(--r-pill); font:inherit; font-weight:800; font-size:14px; padding:12px 20px; cursor:pointer; }
+  .btn-primary{ background:var(--mojo-yellow); color:#000; }
+  .btn-ghost{ background:var(--panel-3); color:var(--ink); }
+  .btn-ghost:hover{ background:#3a3a3a; }
+  .btn.soft{ background:var(--olive); color:var(--mojo-yellow); }
+
+  /* ═══════════════ 2 · COMPONENT — pills & chips ═══════════════ */
+  .tplat{ background:var(--mojo-yellow); color:#000; font-size:12px; font-weight:800; border-radius:var(--r-pill); padding:5px 12px; }   /* solid tag pill */
+  .tplat.ghost{ background:var(--panel-3); color:var(--ink); }                                                                          /* secondary tag pill */
+  .chip{ border:1px solid var(--line); background:var(--panel); color:var(--muted); font:inherit; font-size:13px; font-weight:700; border-radius:var(--r-pill); padding:9px 14px; cursor:pointer; white-space:nowrap; }   /* filter chip (toggle) */
+  .chip:hover{ color:var(--ink); border-color:#3a3a3a; }
+  .chip.on{ background:var(--mojo-yellow); color:#000; border-color:var(--mojo-yellow); }
+  .softpill{ background:var(--olive-strong); color:var(--mojo-yellow); font-weight:800; font-size:12px; border-radius:var(--r-pill); padding:6px 11px; }   /* count / status */
+
+  /* ═══════════════ 2 · COMPONENT — card grid (browse view) ═══════════════
+     Reads: item.name, item.handle, item.img, item.score, item.tags[], item.meta
+     Render fn: cardHTML() . Click → openDetail(id).                          */
+  .tgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:16px; }
+  .tmini{ text-align:left; border:1px solid var(--line); background:var(--panel); border-radius:22px; padding:12px; cursor:pointer; font:inherit; color:inherit; display:flex; flex-direction:column; transition:border-color .15s, transform .15s; }
+  .tmini:hover{ border-color:var(--mojo-yellow); transform:translateY(-3px); }
+  .tmini-photo{ position:relative; width:100%; aspect-ratio:1/1; border-radius:16px; overflow:hidden; background:var(--panel-2); margin-bottom:9px; }
+  .tmini-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .tmini-aff{ position:absolute; right:8px; bottom:8px; background:var(--mojo-yellow); color:#000; font-family:Anton,sans-serif; font-size:17px; line-height:1; border-radius:9px; padding:5px 8px 3px; }   /* score badge */
+  .tmini-name{ color:var(--mojo-yellow); font-size:22px; line-height:.92; text-transform:uppercase; margin:2px 0 3px; }
+  .tmini-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+  .tmini-handle{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10.5px; font-weight:800; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); }
+  .tmini-end{ flex:0 0 auto; font-size:13px; font-weight:900; color:var(--ink); }   /* right-aligned value: rate, $ tier, etc. */
+  .tmini-tags{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:9px; padding-top:9px; border-top:1px solid var(--line); }
+  .tag-sm{ font-size:10px; font-weight:800; color:var(--muted); }
+  .tag-sm + .tag-sm::before{ content:"·"; margin-right:6px; color:var(--faint); }
+
+  /* ═══════════════ 2 · COMPONENT — detail modal (rich view) ═══════════════
+     The "progressive disclosure" payoff: compact card → this. Render: detailHTML(). */
+  .tmodal{ position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.78); backdrop-filter:blur(6px); display:grid; place-items:center; padding:20px; }
+  .tmodal[hidden]{ display:none; }
+  .tcard{ position:relative; width:min(580px,94vw); max-height:92vh; overflow:auto; background:var(--panel); border-radius:var(--r-lg); padding:26px; box-shadow:0 40px 90px rgba(0,0,0,.6); }
+  .tcard-x{ position:absolute; top:14px; right:18px; z-index:4; border:0; background:none; color:var(--muted); font-size:30px; line-height:1; cursor:pointer; }
+  .tcard-x:hover{ color:var(--ink); }
+  .tcard-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding-right:26px; }
+  .tcard-name{ color:var(--mojo-yellow); font-size:clamp(38px,7vw,54px); line-height:.9; text-transform:uppercase; margin:5px 0 3px; }
+  .tcard-handle{ font-size:15px; font-weight:800; letter-spacing:.02em; text-transform:uppercase; color:var(--ink); }
+  .tcard-rate{ flex:0 0 auto; background:var(--mojo-yellow); color:#000; font-weight:900; font-size:15px; border-radius:var(--r-pill); padding:9px 15px; white-space:nowrap; }   /* headline pill */
+  .tcard-rate span{ font-weight:800; opacity:.68; font-size:12px; }
+  .tcard-mid{ display:grid; grid-template-columns:150px 1fr; gap:14px; margin-top:18px; }
+  @media(max-width:460px){ .tcard-mid{ grid-template-columns:1fr; } }
+  .tcard-photo{ border-radius:20px; overflow:hidden; background:var(--panel-2); aspect-ratio:1/1; }
+  .tcard-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .tcard-col{ display:grid; gap:12px; align-content:start; }
+  .tbox{ background:var(--panel-2); border-radius:20px; padding:14px 16px; }   /* generic inset panel */
+  .tbox-lab{ font-size:13px; color:var(--muted); font-weight:600; }
+  .tbox-lab b{ color:var(--ink); }
+  .tcard-score-num{ color:var(--mojo-yellow); font-size:clamp(46px,10vw,66px); line-height:.9; margin-top:4px; }
+  .tcard-score-num span{ color:var(--muted); font-family:Inter,sans-serif; font-size:16px; font-weight:800; }
+  .tcard-pills{ display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+  .tcard-foot{ display:flex; flex-wrap:wrap; gap:22px; margin-top:16px; padding:0 2px; }
+  .tstat .lab{ display:block; text-transform:uppercase; letter-spacing:.08em; font-weight:800; color:var(--muted); font-size:10px; margin-bottom:3px; }
+  .tstat b{ font-size:14px; }
+  .tcard-blurb{ color:var(--muted); font-size:14px; line-height:1.5; margin:14px 2px 16px; }
+  .tcard-actions{ display:flex; gap:10px; }
+
+  /* ═══════════════ 2 · COMPONENT — capsule score bars ═══════════════
+     Builder: barsHTML([{lab, val, col}]) . val 0–100.                */
+  .tcard-bars{ background:var(--panel-2); border-radius:20px; padding:16px 18px; margin-top:14px; display:grid; gap:11px; }
+  .tbar-row{ display:grid; grid-template-columns:120px 1fr 42px; align-items:center; gap:12px; }
+  .tbar-lab{ font-size:13px; color:var(--muted); font-weight:600; }
+  .tbar-track{ height:12px; border-radius:var(--r-pill); background:rgba(255,255,255,.06); overflow:hidden; }
+  .tbar-fill{ display:block; height:100%; border-radius:var(--r-pill); }
+  .tbar-val{ font-size:13px; font-weight:800; color:var(--mojo-yellow); text-align:right; }
+
+  /* ═══════════════ 2 · COMPONENT — toast ═══════════════ */
+  .toast{ position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:var(--mojo-yellow); color:#000; font-weight:800; font-size:14px; padding:12px 20px; border-radius:var(--r-pill); opacity:0; transition:opacity .2s, transform .2s; z-index:100; pointer-events:none; }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* ─────────── STYLE GUIDE — demo-only scaffolding (delete when you start) ─────────── */
+  .sg-section{ margin:38px 0; }
+  .sg-h{ font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); border-bottom:1px solid var(--line); padding-bottom:10px; margin:0 0 18px; }
+  .sg-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .sw{ width:104px; }
+  .sw-chip{ height:52px; border-radius:12px; border:1px solid var(--line); }
+  .sw-name{ font-size:11px; font-weight:800; margin-top:7px; }
+  .sw-hex{ font-size:10px; color:var(--muted); }
+  .type-sample + .type-sample{ margin-top:14px; }
+  .type-tag{ font-size:10px; color:var(--faint); font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+</style>
+</head>
+<body>
+  <!-- ═══ SHELL — generic; rename brand + tabs per tool ═══ -->
+  <header>
+    <div class="bar">
+      <div class="brand" title="Home">
+        <div class="logo-mark">M</div>
+        <div class="brand-text"><div class="b1">Design System</div><div class="b2"><b>Mojo</b> · starter</div></div>
+      </div>
+      <nav class="app-tabs" aria-label="Sections">
+        <button class="app-tab active" type="button">Style guide</button>
+        <button class="app-tab" type="button">Your screen</button>
+      </nav>
+      <div class="header-actions">
+        <span class="softpill">v1</span>
+        <button class="admin-pill" type="button">Your Name</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="page-title display">Mojo Design System</h1>
+    <p class="page-sub">Brand + components lifted from the MonkeyBars tools. Copy this file, delete the style-guide section below, keep the shell and the components you need, and build your product on top. Every block is labelled in the CSS.</p>
+
+    <!-- ░░ STYLE GUIDE — delete this whole <section> when you start building ░░ -->
+    <section id="style-guide">
+
+      <div class="sg-section">
+        <h2 class="sg-h">Colour tokens</h2>
+        <div class="sg-row" id="swatches"></div>
+      </div>
+
+      <div class="sg-section">
+        <h2 class="sg-h">Type roles</h2>
+        <div class="type-sample"><div class="type-tag">.display · Anton — headlines & big numbers</div><div class="display" style="font-size:44px;line-height:.9;text-transform:uppercase;color:var(--mojo-yellow)">Big Yellow Headline</div></div>
+        <div class="type-sample"><div class="type-tag">Inter — body / UI</div><div style="font-size:16px">The quick brown fox jumps over the lazy dog. 800 weight for labels, 400 for prose.</div></div>
+        <div class="type-sample"><div class="type-tag">.serif · Georgia — editorial headlines</div><div class="serif" style="font-size:24px">"A sentence that wants to feel like a magazine."</div></div>
+        <div class="type-sample"><div class="type-tag">.li · Source Sans 3 — long-form / LinkedIn-branded copy</div><div class="li" style="font-size:16px">Longer written passages read in Source Sans 3.</div></div>
+      </div>
+
+      <div class="sg-section">
+        <h2 class="sg-h">Buttons, pills & chips</h2>
+        <div class="sg-row">
+          <button class="btn btn-primary">Primary</button>
+          <button class="btn btn-ghost">Ghost</button>
+          <button class="btn soft">Soft</button>
+          <span class="tplat">Solid tag</span>
+          <span class="tplat ghost">Ghost tag</span>
+          <span class="softpill">3 selected</span>
+          <button class="chip">Filter</button>
+          <button class="chip on">Filter · on</button>
+        </div>
+      </div>
+
+      <div class="sg-section">
+        <h2 class="sg-h">Card grid → click a card for the detail modal</h2>
+        <div class="tgrid" id="demo-grid"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ═══ COMPONENT — detail modal mount (keep) ═══ -->
+  <div class="tmodal" id="detail-modal" hidden><div id="detail-inner"></div></div>
+  <div class="toast" id="toast"></div>
+
+<script>
+  /* ═══════════════ helpers (keep) ═══════════════ */
+  const $  = (s,r=document)=>r.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let toastT;
+  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),1600); }
+
+  /* Capsule score bars — barsHTML([{lab,val,col}]). Palette: yellow / sky / cream / blue. */
+  function barsHTML(rows){
+    return rows.map(b=>`<div class="tbar-row"><span class="tbar-lab">${esc(b.lab)}</span><span class="tbar-track"><span class="tbar-fill" style="width:${b.val}%;background:${b.col}"></span></span><span class="tbar-val">${b.val}</span></div>`).join("");
+  }
+
+  /* ═══════════════ demo data — REPLACE with your source ═══════════════
+     One data model → every view. Cards, detail, and bars all read this. */
+  const ITEMS = [
+    { id:"a", name:"Maya Okonkwo", handle:"@mayaokonkwo", img:5,  score:92, end:"$4.2k", tags:["Beauty","410K"], meta:"Lagos / London", note:"Warm, high-trust voice. Placeholder copy — swap for your real field.",
+      bars:[{lab:"Audience",val:94,col:"var(--mojo-yellow)"},{lab:"Brand safety",val:90,col:"var(--sky)"},{lab:"Engagement",val:88,col:"var(--cream)"},{lab:"Quality",val:95,col:"var(--blue)"}] },
+    { id:"b", name:"Devin Park", handle:"@devinbuilds", img:12, score:89, end:"$9k", tags:["Tech","2M"], meta:"San Francisco", note:"Documents the messy middle. Placeholder copy.",
+      bars:[{lab:"Audience",val:86,col:"var(--mojo-yellow)"},{lab:"Brand safety",val:93,col:"var(--sky)"},{lab:"Engagement",val:80,col:"var(--cream)"},{lab:"Quality",val:96,col:"var(--blue)"}] },
+    { id:"c", name:"Sofia Alvarez", handle:"@sofiaaligns", img:47, score:91, end:"$2.6k", tags:["Leadership","220K"], meta:"Madrid", note:"The most on-brand anchor voice. Placeholder copy.",
+      bars:[{lab:"Audience",val:93,col:"var(--mojo-yellow)"},{lab:"Brand safety",val:96,col:"var(--sky)"},{lab:"Engagement",val:78,col:"var(--cream)"},{lab:"Quality",val:88,col:"var(--blue)"}] },
+    { id:"d", name:"Theo Grant", handle:"@theogrant", img:59, score:82, end:"$2.4k", tags:["Comedy","390K"], meta:"London", note:"Breakout momentum. Placeholder copy.",
+      bars:[{lab:"Audience",val:84,col:"var(--mojo-yellow)"},{lab:"Brand safety",val:79,col:"var(--sky)"},{lab:"Engagement",val:93,col:"var(--cream)"},{lab:"Quality",val:78,col:"var(--blue)"}] },
+  ];
+  const photo = (it,s=220)=>`https://i.pravatar.cc/${s}?img=${it.img}`;
+
+  /* ═══════════════ COMPONENT render — card ═══════════════ */
+  function cardHTML(it){
+    return `<button class="tmini" data-open="${it.id}" type="button">
+      <div class="tmini-photo"><img src="${photo(it)}" alt="" loading="lazy"><span class="tmini-aff">${it.score}</span></div>
+      <div class="kicker">Item</div>
+      <div class="tmini-name display">${esc(it.name)}</div>
+      <div class="tmini-row"><span class="tmini-handle">${esc(it.handle)}</span><span class="tmini-end">${esc(it.end)}</span></div>
+      <div class="tmini-tags">${it.tags.map(t=>`<span class="tag-sm">${esc(t)}</span>`).join("")}</div>
+    </button>`;
+  }
+
+  /* ═══════════════ COMPONENT render — detail modal ═══════════════ */
+  function detailHTML(it){
+    return `<div class="tcard">
+      <button class="tcard-x" data-close type="button" aria-label="Close">×</button>
+      <div class="tcard-head">
+        <div><div class="kicker">Item</div>
+          <h3 class="tcard-name display">${esc(it.name)}</h3>
+          <div class="tcard-handle">${esc(it.handle)}</div></div>
+        <div class="tcard-rate">${esc(it.end)}<span> / unit</span></div>
+      </div>
+      <div class="tcard-mid">
+        <div class="tcard-photo"><img src="${photo(it,280)}" alt=""></div>
+        <div class="tcard-col">
+          <div class="tbox"><div class="tbox-lab">Overall <b>Score</b></div><div class="tcard-score-num display">${it.score}<span>/100</span></div></div>
+          <div class="tbox"><div class="tbox-lab">Tags</div><div class="tcard-pills">${it.tags.map(t=>`<span class="tplat">${esc(t)}</span>`).join("")}</div></div>
+        </div>
+      </div>
+      <div class="tcard-bars">${barsHTML(it.bars)}</div>
+      <div class="tcard-foot">
+        <div class="tstat"><span class="lab">Based in</span><b>${esc(it.meta)}</b></div>
+        <div class="tstat"><span class="lab">Score</span><b>${it.score}/100</b></div>
+      </div>
+      <p class="tcard-blurb">${esc(it.note)}</p>
+      <div class="tcard-actions">
+        <button class="btn btn-primary" data-act="${it.id}" type="button">Primary action</button>
+        <button class="btn btn-ghost" data-close type="button">Close</button>
+      </div>
+    </div>`;
+  }
+  function openDetail(id){ const it=ITEMS.find(x=>x.id===id); if(!it) return; $("#detail-inner").innerHTML=detailHTML(it); $("#detail-modal").hidden=false; }
+  function closeDetail(){ $("#detail-modal").hidden=true; }
+
+  /* ═══════════════ style-guide renderers (delete with the section) ═══════════════ */
+  function renderSwatches(){
+    const toks = [["--mojo-yellow","#ffe500"],["--sky","#a9d4f5"],["--cream","#efe6b3"],["--blue","#2563eb"],["--red","#f87171"],["--panel","#1a1a1a"],["--panel-2","#242424"],["--panel-3","#2e2e2e"],["--line","#262626"],["--muted","#8a8a8a"]];
+    $("#swatches").innerHTML = toks.map(([v,hex])=>`<div class="sw"><div class="sw-chip" style="background:var(${v})"></div><div class="sw-name">${v}</div><div class="sw-hex">${hex}</div></div>`).join("");
+  }
+  function renderDemoGrid(){ $("#demo-grid").innerHTML = ITEMS.map(cardHTML).join(""); }
+
+  /* ═══════════════ events (keep the modal wiring) ═══════════════ */
+  document.addEventListener("click", e=>{
+    const open = e.target.closest("[data-open]"); if(open){ openDetail(open.dataset.open); return; }
+    if (e.target.closest("[data-close]") || e.target.id==="detail-modal"){ closeDetail(); return; }
+    const act = e.target.closest("[data-act]"); if(act){ toast("Wire this action up in your tool"); return; }
+  });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#detail-modal").hidden) closeDetail(); });
+
+  /* ═══════════════ init ═══════════════ */
+  renderSwatches();
+  renderDemoGrid();
+</script>
+</body>
+</html>
